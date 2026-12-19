@@ -3,16 +3,25 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from app import models
+from app.config import FRONTEND_URL
 from app.database import Base, engine
 from app.routers import auth, categories, complaints
 
-Base.metadata.create_all(bind=engine)
+try:
+    Base.metadata.create_all(bind=engine)
+except Exception as error:
+    print(f"Could not create tables on startup: {error}")
 
 app = FastAPI(title="City Complaint & Service Request Platform API")
 
+allowed_origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
+allowed_origins += [
+    url.strip().rstrip("/") for url in FRONTEND_URL.split(",") if url.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
