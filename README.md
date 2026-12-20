@@ -4,10 +4,9 @@ A full-stack web application where citizens report city problems (broken roads, 
 
 ## Live Links
 
-- Frontend: _to be added after deployment_
-- Backend API: _to be added after deployment_ (Swagger docs at `/docs`)
-- GitHub: _to be added_
-
+- Frontend: https://city-complaint-platform-kappa.vercel.app
+- Backend API: https://city-complaint-api.vercel.app (Swagger docs at `/docs`)
+- GitHub: https://github.com/partho1602/city-complaint-platform
 ## Demo Credentials
 
 | Role | Email | Password |
